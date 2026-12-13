@@ -4,6 +4,9 @@ FoodXpress is a full stack restaurant web app. Visitors can look at the menu of 
 
 It started as my HTML, CSS and JavaScript midterm project and was rebuilt with React, Node.js and a database for the final project.
 
+Live website: https://webdev-final-project-seven.vercel.app/
+Backend API: https://webdev-final-project-zehn.onrender.com/
+
 
 
 ## Features
