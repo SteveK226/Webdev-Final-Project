@@ -29,7 +29,7 @@ const Dish = sequelize.define("Dish", {
     name: DataTypes.STRING,
     description: DataTypes.STRING,
     price: DataTypes.INTEGER,
-    image: DataTypes.STRING,
+    image: DataTypes.TEXT,
 });
 
 const Order = sequelize.define("Order", {
@@ -51,6 +51,9 @@ Order.belongsTo(User);
 
 async function startDb() {
     await sequelize.sync(); 
+    if (process.env.DATABASE_URL) {
+    await sequelize.query('ALTER TABLE "Dishes" ALTER COLUMN "image" TYPE TEXT');
+}
 
    
     if ((await Dish.count()) == 0) {

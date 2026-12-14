@@ -163,6 +163,7 @@ main{
     border-radius: 10px;
     width: 250px;
     height: 250px;
+    object-fit: cover;
 }
 
 .price{
@@ -337,4 +338,13 @@ form button{
 
 .page_section .btn_light{
     margin-left: 10px;
+}
+
+.preview{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-top: 10px;
 }

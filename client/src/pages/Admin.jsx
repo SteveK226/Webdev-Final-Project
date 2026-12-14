@@ -8,7 +8,7 @@ function Admin({ user }) {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [price, setPrice] = useState("");
-    const [image, setImage] = useState("food2.png");
+    const [image, setImage] = useState("");
     const [error, setError] = useState("");
 
     let isAdmin = user != null && user.role == "admin";
@@ -24,14 +24,40 @@ function Admin({ user }) {
         }
     }, []);
 
+
+    function chooseImage(event) {
+        let file = event.target.files[0];
+        if (!file) {
+            return;
+        }
+        if (file.size > 1000000) {
+            setError("The image is too big (1 MB maximum).");
+            event.target.value = "";
+            setImage("");
+            return;
+        }
+        let reader = new FileReader();
+        reader.onload = () => {
+            setImage(reader.result);
+            setError("");
+        };
+        reader.readAsDataURL(file);
+    }
+
     async function addDish(event) {
         event.preventDefault();
         setError("");
+        if (image == "") {
+            setError("Please choose an image.");
+            return;
+        }
         try {
             await request("/api/dishes", "POST", { name, description, price, image });
+            event.target.reset();
             setName("");
             setDescription("");
             setPrice("");
+            setImage("");
             loadData();
         } catch (err) {
             setError(err.message);
@@ -68,12 +94,8 @@ function Admin({ user }) {
                 <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
 
                 <label>Image</label>
-                <select value={image} onChange={(e) => setImage(e.target.value)}>
-                    <option value="food2.png">food2.png</option>
-                    <option value="Thiep.jpg">Thiep.jpg</option>
-                    <option value="mafe.jpg">mafe.jpg</option>
-                    <option value="yassa.jpg">yassa.jpg</option>
-                </select>
+                <input type="file" accept="image/*" onChange={chooseImage} />
+                {image != "" && <img src={image} alt="Preview" className="preview" />}
 
                 <button type="submit" className="btn">Add</button>
                 <p className="error">{error}</p>

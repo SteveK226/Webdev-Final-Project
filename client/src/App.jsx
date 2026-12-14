@@ -5,7 +5,6 @@ import Footer from "./Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Menu from "./pages/Menu.jsx";
 import Chef from "./pages/Chef.jsx";
-import Reviews from "./pages/Reviews.jsx";
 import Contact from "./pages/Contact.jsx";
 import Cart from "./pages/Cart.jsx";
 import Login from "./pages/Login.jsx";
@@ -55,7 +54,6 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/menu" element={<Menu addToCart={addToCart} />} />
                     <Route path="/chef" element={<Chef />} />
-                    <Route path="/reviews" element={<Reviews />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route
                         path="/cart"

@@ -11,7 +11,7 @@ Backend API: https://webdev-final-project-zehn.onrender.com/
 
 ## Features
 
-- Home, Menu, Chef, Reviews and Contact pages, with a navbar that highlights the current page.
+- Home, Menu, Chef and Contact pages, with a navbar that highlights the current page.
 - Register and login (authentication). Passwords are hashed and the login is kept with a token.
 - Two roles (authorization): a normal user and an admin. A user can order and see only his own orders. Only the admin can open the Admin page, add or delete dishes, and read the contact messages. The server checks the role, not only the page.
 - The menu comes from the database.

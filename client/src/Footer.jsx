@@ -18,7 +18,6 @@ function Footer() {
                         <li><Link to="/">Home</Link></li>
                         <li><Link to="/menu">Menu</Link></li>
                         <li><Link to="/chef">Chef</Link></li>
-                        <li><Link to="/reviews">Reviews</Link></li>
                         <li><Link to="/cart">Cart</Link></li>
                     </ul>
                 </div>

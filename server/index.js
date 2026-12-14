@@ -7,7 +7,7 @@ const { makeToken, needLogin, needAdmin } = require("./auth");
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "*" }));
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 
 app.get("/", (req, res) => {
     res.send("FoodXpress API is running");
@@ -64,7 +64,7 @@ app.get("/api/dishes", async (req, res) => {
 
 app.post("/api/dishes", needLogin, needAdmin, async (req, res) => {
     let { name, description, price, image } = req.body;
-    if (!name || !description || !price) {
+    if (!name || !description || !price || !image) {
         return res.status(400).json({ error: "Please fill in all the fields." });
     }
     res.json(await Dish.create({ name, description, price: Number(price), image }));

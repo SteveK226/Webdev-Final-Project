@@ -23,7 +23,7 @@ function Menu({ addToCart }) {
             <div className="cards">
                 {dishes.map((dish) => (
                     <div className="card" key={dish.id}>
-                        <img src={"/images/" + dish.image} alt={dish.name} />
+                        <img src={dish.image.startsWith("data:") ? dish.image : "/images/" + dish.image} alt={dish.name} />
                         <h3>{dish.name}</h3>
                         <p>{dish.description}</p>
                         <p className="price">${dish.price}</p>

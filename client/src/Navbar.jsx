@@ -13,7 +13,6 @@ function Navbar({ user, cartCount, logout }) {
                     <li><NavLink to="/">Home</NavLink></li>
                     <li><NavLink to="/menu">Menu</NavLink></li>
                     <li><NavLink to="/chef">Chef</NavLink></li>
-                    <li><NavLink to="/reviews">Reviews</NavLink></li>
                     <li><NavLink to="/contact">Contact us</NavLink></li>
                 </ul>
 
